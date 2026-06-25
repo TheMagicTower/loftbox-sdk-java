@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  예제 모듈. 게시 reactor 와 분리되어 있다(루트 pom 의 <modules> 에 포함되지 않음).
+  SDK 를 먼저 로컬에 설치한 뒤(mvn -pl loftbox-sdk install) 단독 빌드한다:
+    mvn -f examples/pom.xml compile
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>net.loftbox</groupId>
+  <artifactId>loftbox-sdk-examples</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+
+  <name>LoftBox Java SDK Examples</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>net.loftbox</groupId>
+      <artifactId>loftbox-sdk</artifactId>
+      <version>0.1.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

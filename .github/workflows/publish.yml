@@ -1,0 +1,35 @@
+name: Publish
+
+# v* 태그 push 시 Maven Central(OSSRH) 로 게시. release 프로파일이 source/javadoc/gpg 를 활성한다.
+# 필요한 secret:
+#   OSSRH_USERNAME / OSSRH_PASSWORD  — Sonatype 계정
+#   GPG_PRIVATE_KEY / GPG_PASSPHRASE — 아티팩트 서명 키
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          server-id: ossrh
+          server-username: OSSRH_USERNAME
+          server-password: OSSRH_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: GPG_PASSPHRASE
+
+      - name: Publish to Maven Central
+        run: mvn -B -Prelease -DskipTests deploy
+        env:
+          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
+          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
